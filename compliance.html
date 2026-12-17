@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Google Play Compliance Report | Nivo Floating Sticky Notes | Vinorali Labs</title>
+<meta name="description" content="How Nivo Floating Sticky Notes handles the overlay permission, foreground service, subscriptions, ads and user data under Google Play policies.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head><body><main>
+<a class="brand" href="./"><span class="dot"></span>Vinorali Labs · Nivo Notes</a>
+<h1>Google Play Compliance Report</h1>
+<p class="muted">Nivo Floating Sticky Notes · package com.vinoralilabs.nivonotes · Version 1.0 · 17 December 2026</p>
+<div class="card">This is the developer's own description of how the app is built to follow Google Play policies. It is not an approval from Google. Contact: <a href="mailto:vinoralilabs@gmail.com"><strong>vinoralilabs@gmail.com</strong></a></div>
+
+<h2>Summary</h2>
+<table>
+<tr><th>Area</th><th>How the app handles it</th></tr>
+<tr><td>Ads</td><td>None. Declared as "No ads".</td></tr>
+<tr><td>Data collected</td><td>None. Notes stay on the device. No analytics, no account.</td></tr>
+<tr><td>Accessibility Service</td><td>Not used.</td></tr>
+<tr><td>Full-screen intents</td><td>Not used.</td></tr>
+<tr><td>Battery-optimisation exemption</td><td>Not requested. A settings shortcut is offered only if the user taps it.</td></tr>
+<tr><td>Subscriptions and purchases</td><td>Google Play Billing only. Prices are shown from Google Play; the buy button stays off until they load.</td></tr>
+</table>
+
+<h2>Display over other apps (SYSTEM_ALERT_WINDOW)</h2>
+<ul>
+<li>This is the core feature: floating sticky notes.</li>
+<li>The user must start it. Before opening Android's permission page, the app explains that it only shows the user's own notes and does not read the screen.</li>
+<li>The permission is granted by the user on Android's own settings page, never by the app.</li>
+<li>The app does not draw deceptive or full-screen overlays and does not cover system dialogs. Notes are small windows the user moves, resizes, minimises or closes. They step aside while the app's own dialogs or purchase page are open.</li>
+<li>"Let touches pass through" lets the user keep working in the app underneath. Window transparency is capped at 80% in that mode, as Android requires. A "Tap to edit" button on the note and a "Make touchable" button in the notification switch it back.</li>
+</ul>
+
+<h2>Foreground service</h2>
+<ul>
+<li>Type: specialUse, declared in Play Console.</li>
+<li>Runs only while at least one floating note or the quick-add button is on screen, and stops when none are left.</li>
+<li>A notification titled "Floating notes are on" is shown while it runs, with a Stop action.</li>
+<li>The service is started only from a user action (a tap in the app, on a notification or on a notification button). After a restart it is not started in the background; the user taps a notification to bring floating notes back.</li>
+</ul>
+
+<h2>Other permissions</h2>
+<table>
+<tr><th>Permission</th><th>Use</th></tr>
+<tr><td>POST_NOTIFICATIONS</td><td>Reminders, the floating-notes notification and the trial message. Asked after onboarding, and again only when the user sets a reminder with notifications off.</td></tr>
+<tr><td>SCHEDULE_EXACT_ALARM</td><td>Reminders at the time the user chooses. If not allowed, the app falls back to inexact alarms.</td></tr>
+<tr><td>RECEIVE_BOOT_COMPLETED</td><td>Reschedule reminders and offer to bring back floating notes after a restart.</td></tr>
+<tr><td>USE_BIOMETRIC</td><td>Locking notes and the app with the system fingerprint, face or screen lock. No biometric data reaches the app.</td></tr>
+</table>
+
+<h2>Payments and subscriptions</h2>
+<ul>
+<li>Plans: Lifetime (one-time purchase), Monthly and Yearly subscriptions, all through Google Play Billing.</li>
+<li>The first 3 days include all features inside the app. This is not a Google Play free trial and no payment method is asked for.</li>
+<li>After 3 days the free plan remains. Existing notes stay visible and editable.</li>
+<li>The purchase page shows the real price from Google Play, the billing period, that subscriptions renew until cancelled in Google Play, a "Restore purchase" option and a "Not now" option.</li>
+<li>Upgrade reminders appear at most once a week and always include "Not now".</li>
+</ul>
+
+<h2>User data and Data safety</h2>
+<ul>
+<li>Data safety form: no data collected, no data shared. Purchases are processed by Google Play.</li>
+<li>No third-party SDKs for ads, analytics or attribution.</li>
+<li>Backups the user makes are saved to a place the user picks. Notes are not included in Android's automatic cloud backup.</li>
+<li>The <a href="privacy.html">privacy policy</a> is linked inside the app (Settings) and on the store listing.</li>
+</ul>
+
+<h2>Content and behaviour</h2>
+<ul>
+<li>A plain notes tool. No user content is shared with other users.</li>
+<li>The listing and screenshots show the real app, with no misleading claims.</li>
+<li>Target audience: general, not designed for children under 13.</li>
+</ul>
+
+<h2>Play Console declarations made by the developer</h2>
+<ul>
+<li>Foreground service (specialUse).</li>
+<li>Exact alarm usage.</li>
+<li>Ads: No. Data safety: no data collected. Content rating questionnaire. Target audience.</li>
+</ul>
+<footer>© 2026 Vinorali Labs · <a href="./">Nivo Notes</a> · <a href="privacy.html">Privacy policy</a></footer>
+</main></body></html>
