@@ -7,7 +7,7 @@
 </head><body><main>
 <a class="brand" href="./"><span class="dot"></span>Vinorali Labs · Nivo Notes</a>
 <h1>Google Play Compliance Report</h1>
-<p class="muted">Nivo Floating Sticky Notes · package com.vinoralilabs.nivonotes · Version 1.0 · 17 December 2026</p>
+<p class="muted">Nivo Floating Sticky Notes · package com.vinoralilabs.nivonotes · Version 1.1 · 22 December 2026</p>
 <div class="card">This is the developer's own description of how the app is built to follow Google Play policies. It is not an approval from Google. Contact: <a href="mailto:vinoralilabs@gmail.com"><strong>vinoralilabs@gmail.com</strong></a></div>
 
 <h2>Summary</h2>
@@ -24,6 +24,7 @@
 <h2>Display over other apps (SYSTEM_ALERT_WINDOW)</h2>
 <ul>
 <li>This is the core feature: floating sticky notes.</li>
+<li>The optional side handle is a slim tab at the screen edge that the user switches on. It opens a list of the user's own notes over other apps.</li>
 <li>The user must start it. Before opening Android's permission page, the app explains that it only shows the user's own notes and does not read the screen.</li>
 <li>The permission is granted by the user on Android's own settings page, never by the app.</li>
 <li>The app does not draw deceptive or full-screen overlays and does not cover system dialogs. Notes are small windows the user moves, resizes, minimises or closes. They step aside while the app's own dialogs or purchase page are open.</li>
@@ -33,7 +34,7 @@
 <h2>Foreground service</h2>
 <ul>
 <li>Type: specialUse, declared in Play Console.</li>
-<li>Runs only while at least one floating note or the quick-add button is on screen, and stops when none are left.</li>
+<li>Runs only while at least one floating note, the side handle or the quick-add button is on screen, and stops when none are left.</li>
 <li>A notification titled "Floating notes are on" is shown while it runs, with a Stop action.</li>
 <li>The service is started only from a user action (a tap in the app, on a notification or on a notification button). After a restart it is not started in the background; the user taps a notification to bring floating notes back.</li>
 </ul>
@@ -41,7 +42,7 @@
 <h2>Other permissions</h2>
 <table>
 <tr><th>Permission</th><th>Use</th></tr>
-<tr><td>POST_NOTIFICATIONS</td><td>Reminders, the floating-notes notification and the trial message. Asked after onboarding, and again only when the user sets a reminder with notifications off.</td></tr>
+<tr><td>POST_NOTIFICATIONS</td><td>Reminders, the floating-notes notification and the message before the first 3 days end. Asked after onboarding, and again only when the user sets a reminder with notifications off.</td></tr>
 <tr><td>SCHEDULE_EXACT_ALARM</td><td>Reminders at the time the user chooses. If not allowed, the app falls back to inexact alarms.</td></tr>
 <tr><td>RECEIVE_BOOT_COMPLETED</td><td>Reschedule reminders and offer to bring back floating notes after a restart.</td></tr>
 <tr><td>USE_BIOMETRIC</td><td>Locking notes and the app with the system fingerprint, face or screen lock. No biometric data reaches the app.</td></tr>
@@ -49,10 +50,11 @@
 
 <h2>Payments and subscriptions</h2>
 <ul>
-<li>Plans: Lifetime (one-time purchase), Monthly and Yearly subscriptions, all through Google Play Billing.</li>
+<li>Premium is a single one-time purchase (Lifetime). There is also an optional one-time supporter purchase that includes Premium. Both go through Google Play Billing.</li>
+<li>No new subscriptions are sold. Subscriptions bought in version 1.0 keep working and are managed in Google Play.</li>
 <li>The first 3 days include all features inside the app. This is not a Google Play free trial and no payment method is asked for.</li>
 <li>After 3 days the free plan remains. Existing notes stay visible and editable.</li>
-<li>The purchase page shows the real price from Google Play, the billing period, that subscriptions renew until cancelled in Google Play, a "Restore purchase" option and a "Not now" option.</li>
+<li>The purchase page shows the real price from Google Play, says that it is one payment and nothing renews, and has a "Restore purchase" option and a "Not now" option.</li>
 <li>Upgrade reminders appear at most once a week and always include "Not now".</li>
 </ul>
 
